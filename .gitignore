@@ -17,6 +17,9 @@ build/
 dist/
 installer_output/
 
+# Downloaded third-party installer, not project source (fetched at build time)
+redist/
+
 # Editor/OS cruft
 .vscode/
 .idea/

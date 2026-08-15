@@ -36,6 +36,7 @@ Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription
 
 [Files]
 Source: "dist\UEH-DS\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "redist\vc_redist.x64.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppLauncher}"; IconFilename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
@@ -44,3 +45,25 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppLauncher}"; IconFile
 
 [Run]
 Filename: "{app}\{#MyAppLauncher}"; Description: "Launch {#MyAppName} now"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// NumPy's precompiled wheels need the Microsoft Visual C++ Runtime present
+// system-wide — PyInstaller bundles most of it, but not all of it, so on a
+// machine that never had this installed, NumPy fails with a cryptic
+// "DLL load failed" error. Silently install it (needs its own elevation
+// since the main app install can run without admin rights).
+procedure InstallVCRedist;
+var
+  ResultCode: Integer;
+begin
+  if not ShellExec('runas', ExpandConstant('{tmp}\vc_redist.x64.exe'), '/install /quiet /norestart', '', SW_SHOWNORMAL, ewWaitUntilTerminated, ResultCode) then
+  begin
+    MsgBox('Could not install the Visual C++ Redistributable automatically (needed by UEH-DS). If the app fails to start with a "DLL load failed" error, please download and install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe', mbInformation, MB_OK);
+  end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    InstallVCRedist;
+end;
