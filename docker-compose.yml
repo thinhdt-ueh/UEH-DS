@@ -1,0 +1,19 @@
+services:
+  ueh-ds:
+    build: .
+    image: ueh-ds:latest
+    container_name: ueh-ds
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
+    # Uncomment to develop with live code reload instead of rebuilding the
+    # image on every change (slower first load — Python re-imports on each
+    # Streamlit rerun, but no `docker build` needed while iterating):
+    # volumes:
+    #   - .:/app

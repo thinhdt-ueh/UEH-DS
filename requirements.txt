@@ -1,0 +1,23 @@
+streamlit>=1.38
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+statsmodels>=0.14
+linearmodels>=6.0
+arch>=7.0
+lifelines>=0.29
+scikit-learn>=1.5
+plotly>=5.22
+openpyxl>=3.1
+mlxtend>=0.23
+xgboost>=2.0
+lightgbm>=4.0
+catboost>=1.2
+shap>=0.45
+umap-learn>=0.5
+prophet>=1.1
+
+# torch is CPU-only in this app (no GPU dependency). If `pip install -r requirements.txt`
+# pulls a large CUDA build on your platform, install it explicitly first instead:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0

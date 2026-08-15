@@ -1,0 +1,22 @@
+# Local virtual environment — never ship into the image, it's rebuilt via requirements.txt
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local dev/log artifacts
+streamlit_log.txt
+*.log
+
+# Git metadata (kept out even though this repo doesn't currently use git)
+.git/
+.gitignore
+
+# Editor/OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
