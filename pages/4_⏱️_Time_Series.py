@@ -189,7 +189,18 @@ if df is not None:
         freq = c1.selectbox(t("Frequency", "Tần suất"), ["D", "W", "M", "Q", "Y"], key="prophet_freq")
         steps = c2.slider(t("Forecast steps", "Số bước dự báo"), 1, 365, 30, key="prophet_steps")
         if st.button(t("Run Prophet", "Chạy Prophet"), key="run_prophet"):
-            render_result(run_prophet_forecast(df, series_col, date_col=date_col, forecast_steps=steps, freq=freq))
+            try:
+                render_result(run_prophet_forecast(df, series_col, date_col=date_col, forecast_steps=steps, freq=freq))
+            except (ValueError, RuntimeError) as exc:
+                if "cmdstan" in str(exc).lower():
+                    st.error(
+                        t(
+                            "Prophet requires a compiled CmdStan backend that isn't bundled with this build. This model is unavailable here.",
+                            "Prophet cần một CmdStan đã biên dịch sẵn nhưng bản này không đi kèm. Mô hình này không khả dụng ở đây.",
+                        )
+                    )
+                else:
+                    raise
 
     with tabs[9]:
         st.subheader(t("Deep Learning (RNN / LSTM / 1D-CNN)", "Học sâu (RNN / LSTM / 1D-CNN)"))
