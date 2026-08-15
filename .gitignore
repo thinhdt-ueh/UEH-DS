@@ -20,6 +20,9 @@ installer_output/
 # Downloaded third-party installer, not project source (fetched at build time)
 redist/
 
+# Portable distribution build output (multi-GB, regenerate via portable_launcher.py)
+portable/
+
 # Editor/OS cruft
 .vscode/
 .idea/
