@@ -1,11 +1,17 @@
 """Portable desktop launcher: runs the app via the bundled python_env's own
-python.exe (a full, working venv copied alongside), instead of freezing
-numpy/torch/etc. into this exe. Avoids every PyInstaller-bundling bug hit
-with the all-in-one frozen build (missing data files, DLL collisions).
+python.exe, instead of freezing numpy/torch/etc. into this exe. Avoids every
+PyInstaller-bundling bug hit with the all-in-one frozen build (missing data
+files, DLL collisions).
+
+python_env/ is the official python.org "embeddable" distribution, not a
+regular venv — a plain venv's python.exe secretly depends on the original
+Python install that created it (via pyvenv.cfg's absolute "home" path) and
+breaks the moment it's copied to another machine. The embeddable build is
+genuinely self-contained: no reference back to any other install.
 
 Expected layout next to this exe:
     UEH-DS-Portable.exe   (this launcher, compiled)
-    python_env/           (a full copy of a working venv)
+    python_env/            (embeddable Python + pip-installed packages)
     app.py, core/, models/, pages/, sample_data/, footer.html, .streamlit/
 """
 from __future__ import annotations
@@ -33,7 +39,7 @@ def _open_browser() -> None:
 
 def main() -> None:
     base = _base_dir()
-    python_exe = os.path.join(base, "python_env", "Scripts", "python.exe")
+    python_exe = os.path.join(base, "python_env", "python.exe")
     app_path = os.path.join(base, "app.py")
 
     if not os.path.isfile(python_exe):

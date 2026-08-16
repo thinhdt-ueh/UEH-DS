@@ -22,6 +22,9 @@ redist/
 
 # Portable distribution build output (multi-GB, regenerate via portable_launcher.py)
 portable/
+portable2/
+portable_launcher_build/
+portable_launcher_dist/
 
 # Editor/OS cruft
 .vscode/
