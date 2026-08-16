@@ -44,6 +44,15 @@ change, uncomment the `volumes:` line in `docker-compose.yml` and run
 To stop: `docker compose down`. To rebuild from scratch after a dependency
 change: `docker compose build --no-cache`.
 
+## Windows desktop launcher
+
+For users without a dev setup: download `UEH-DS-Launcher.zip` from the
+[latest release](https://github.com/thinhdt-ueh/UEH-DS/releases), unzip it
+anywhere, and run `UEH-DS-Launcher.exe`. It auto-detects an installed Python
+3.10+ on the machine (no bundled interpreter, no fixed path), and on first
+run creates a private `.venv_runtime/` next to itself and installs the app's
+dependencies into it — see `launcher_autopy.py`.
+
 ## Tests
 
 ```bash

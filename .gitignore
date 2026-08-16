@@ -1,6 +1,7 @@
 # Virtual environment
 .venv/
 venv/
+.venv_runtime/
 
 # Python
 __pycache__/
@@ -12,25 +13,10 @@ streamlit_log.txt
 *.log
 catboost_info/
 
-# PyInstaller / Inno Setup build output (multi-GB, regenerate via app.spec / installer.iss)
-build/
-dist/
-installer_output/
-
-# Downloaded third-party installer, not project source (fetched at build time)
-redist/
-
-# Portable distribution build output (multi-GB, regenerate via portable_launcher.py)
-portable/
-portable2/
-portable_launcher_build/
-portable_launcher_dist/
-
 # Thin distribution build output (regenerate via launcher_autopy.py)
 thin_dist/
 autopy_launcher_build/
 autopy_launcher_dist/
-.venv_runtime/
 
 # Editor/OS cruft
 .vscode/
