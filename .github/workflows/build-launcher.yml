@@ -1,0 +1,30 @@
+name: Build launcher exe
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'launcher_autopy.py'
+      - '.github/workflows/build-launcher.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build launcher exe
+        run: pyinstaller --onefile --name UEH-DS-Launcher --console launcher_autopy.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UEH-DS-Launcher
+          path: dist/UEH-DS-Launcher.exe
